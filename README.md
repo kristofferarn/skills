@@ -24,8 +24,8 @@ manifests — no per-harness copies, no symlinks, no generated trees.
 
 ```text
 skills/                    # canonical skill library — production only
-  skill-authoring/         # how to create and maintain skills in this repo
 workbench/                 # drafts, experiments, deprecated — never ships
+docs/                      # architecture and skill-format documentation
 .claude-plugin/            # Claude Code plugin + marketplace manifests
 .codex-plugin/             # Codex plugin manifest
 .agents/plugins/           # Codex marketplace manifest
@@ -41,7 +41,10 @@ lives in `workbench/` instead — harnesses never discover it there.
 
 | Skill | Purpose |
 |---|---|
-| [skill-authoring](skills/skill-authoring/SKILL.md) | Create, review, improve, and retire skills in this repository |
+| [prototype](skills/prototype/SKILL.md) | Throwaway prototypes that answer a design question — a shareable logic demo or radically different UI variants (ported from [mattpocock/skills](https://github.com/mattpocock/skills), MIT) |
+
+Only broadly useful skills belong here — things wanted globally or across many
+projects. Repo-specific guidance lives in [AGENTS.md](AGENTS.md) instead.
 
 ## Installation
 
@@ -81,10 +84,11 @@ when you deliberately want local copies you can edit.
 
 ## Creating a skill
 
-Ask an agent that has this library installed — or a session in this repository —
-to add a skill; the `skill-authoring` skill walks it through placement, format,
-portability rules, and validation. Drafts start in `workbench/drafts/` and are
-promoted with `git mv` into `skills/`.
+Skill authoring happens in this repository: open an agent session here and ask
+for the skill. [AGENTS.md](AGENTS.md) carries the process — overlap checks,
+placement, format, portability rules, validation — with the format detail in
+[docs/skill-format.md](docs/skill-format.md). Drafts start in
+`workbench/drafts/` and are promoted with `git mv` into `skills/`.
 
 ## Updating a skill
 
@@ -106,6 +110,7 @@ CI runs both on every push to main and every pull request.
 ## Design rules
 
 - Production skills live under `skills/`, and only there.
+- Only broadly useful skills ship; repo-specific guidance goes in `AGENTS.md`.
 - Skills stay portable: no vendor-specific tool names or harness assumptions.
 - One copy per skill — no duplicated harness-specific variants.
 - No symlinks as distribution architecture.

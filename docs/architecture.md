@@ -23,6 +23,7 @@ adapters over one canonical `skills/` directory.**
 | `.claude-plugin/marketplace.json` | Claude Code marketplace listing this repo as its own single plugin (`"source": "./"`). |
 | `.codex-plugin/plugin.json` | Codex plugin manifest; `"skills": "./skills/"` points at the same tree. |
 | `.agents/plugins/marketplace.json` | Codex marketplace listing this repo as its own single plugin. |
+| `docs/` | Repository documentation: this file and the skill format. |
 | `scripts/validate.mjs` | Dependency-free validation, run locally and in CI. |
 | `.github/workflows/validate.yml` | Runs validation on pushes to main and pull requests. |
 
@@ -38,8 +39,9 @@ adapters over one canonical `skills/` directory.**
 4. **One version.** `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`
    carry the same `version`; bump both in the same commit. Validation fails on
    drift.
-5. **Portable by default.** See the portability section of the skill-authoring
-   skill.
+5. **Portable by default.** See the portability rules in `AGENTS.md`.
+6. **Broadly useful only.** The bank holds skills wanted globally or across
+   many projects; repo-specific guidance lives in `AGENTS.md`, not in a skill.
 
 ## Why this works without curation lists
 

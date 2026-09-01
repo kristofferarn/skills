@@ -1,0 +1,18 @@
+{
+  "name": "kristofferarn",
+  "interface": {
+    "displayName": "Kristoffer's skills"
+  },
+  "plugins": [
+    {
+      "name": "kristofferarn-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    }
+  ]
+}

@@ -10,8 +10,10 @@ plugin.
 | [grilling](skills/grilling/SKILL.md) | Interviews you about a plan in rounds until every decision is settled |
 | [domain-modeling](skills/domain-modeling/SKILL.md) | Keeps a project glossary and decision records (ADRs) in `docs/` |
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | Grilling plus domain-modeling in one session (start it yourself) |
+| [to-spec](skills/to-spec/SKILL.md) | Writes the conversation up as a spec in `docs/specs/`, ready to implement from after compacting |
+| [implement-spec](skills/implement-spec/SKILL.md) | Builds a spec from `docs/specs/`, then cleans up: verification steps, ADRs, spec deleted |
 
-grilling, domain-modeling and grill-with-docs are adapted from
+grilling, domain-modeling, grill-with-docs, to-spec and implement-spec are adapted from
 [mattpocock/skills](https://github.com/mattpocock/skills), MIT License,
 Copyright (c) 2026 Matt Pocock.
 

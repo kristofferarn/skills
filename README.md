@@ -15,6 +15,7 @@ plugin.
 | [issue-format](skills/issue-format/SKILL.md) | How issues are written so non-developers can read them: plain language first, technical details below |
 | [create-issue](skills/create-issue/SKILL.md) | Drafts a new GitHub issue in that format and creates it after approval |
 | [refine-issue](skills/refine-issue/SKILL.md) | Investigates an existing issue and rewrites it in that format after approval |
+| [create-pr](skills/create-pr/SKILL.md) | Writes and opens a PR the whole team can read: plain summary, how to verify, risk, technical details below |
 
 grilling, domain-modeling, grill-with-docs, to-spec and implement-spec are adapted from
 [mattpocock/skills](https://github.com/mattpocock/skills), MIT License,

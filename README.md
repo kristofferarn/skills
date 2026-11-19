@@ -7,7 +7,13 @@ plugin.
 
 | Skill | Purpose |
 |---|---|
-| _none yet_ | |
+| [grilling](skills/grilling/SKILL.md) | Interviews you about a plan in rounds until every decision is settled |
+| [domain-modeling](skills/domain-modeling/SKILL.md) | Keeps a project glossary and decision records (ADRs) in `docs/` |
+| [grill-with-docs](skills/grill-with-docs/SKILL.md) | Grilling plus domain-modeling in one session (start it yourself) |
+
+grilling, domain-modeling and grill-with-docs are adapted from
+[mattpocock/skills](https://github.com/mattpocock/skills), MIT License,
+Copyright (c) 2026 Matt Pocock.
 
 ## Install
 

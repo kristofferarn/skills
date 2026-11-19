@@ -12,6 +12,9 @@ plugin.
 | [grill-with-docs](skills/grill-with-docs/SKILL.md) | Grilling plus domain-modeling in one session (start it yourself) |
 | [to-spec](skills/to-spec/SKILL.md) | Writes the conversation up as a spec in `docs/specs/`, ready to implement from after compacting |
 | [implement-spec](skills/implement-spec/SKILL.md) | Builds a spec from `docs/specs/`, then cleans up: verification steps, ADRs, spec deleted |
+| [issue-format](skills/issue-format/SKILL.md) | How issues are written so non-developers can read them: plain language first, technical details below |
+| [create-issue](skills/create-issue/SKILL.md) | Drafts a new GitHub issue in that format and creates it after approval |
+| [refine-issue](skills/refine-issue/SKILL.md) | Investigates an existing issue and rewrites it in that format after approval |
 
 grilling, domain-modeling, grill-with-docs, to-spec and implement-spec are adapted from
 [mattpocock/skills](https://github.com/mattpocock/skills), MIT License,

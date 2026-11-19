@@ -1,12 +1,10 @@
 {
   "name": "kristofferarn-skills",
-  "version": "0.2.0",
-  "description": "Kristoffer Arntzen's personal agent skills: one canonical, cross-agent skill library.",
+  "description": "Kristoffer Arntzen's personal agent skills.",
   "author": {
     "name": "Kristoffer Arntzen",
     "url": "https://github.com/kristofferarn"
   },
   "repository": "https://github.com/kristofferarn/skills",
-  "license": "MIT",
-  "keywords": ["skills", "agent-skills"]
+  "license": "MIT"
 }

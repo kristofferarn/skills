@@ -1,9 +1,0 @@
-{
-  "name": "kristofferarn-skills",
-  "version": "0.2.0",
-  "description": "Kristoffer Arntzen's personal agent skills: one canonical, cross-agent skill library.",
-  "author": {
-    "name": "Kristoffer Arntzen"
-  },
-  "skills": "./skills/"
-}

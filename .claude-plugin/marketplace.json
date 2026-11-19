@@ -4,12 +4,12 @@
     "name": "Kristoffer Arntzen",
     "url": "https://github.com/kristofferarn"
   },
-  "description": "Kristoffer Arntzen's personal agent skill bank, installable as a Claude Code plugin.",
+  "description": "Kristoffer Arntzen's personal agent skills.",
   "plugins": [
     {
       "name": "kristofferarn-skills",
       "source": "./",
-      "description": "One canonical, cross-agent library of Agent Skills."
+      "description": "Kristoffer Arntzen's personal agent skills."
     }
   ]
 }

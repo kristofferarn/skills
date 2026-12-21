@@ -16,6 +16,7 @@ plugin.
 | [create-issue](skills/create-issue/SKILL.md) | Drafts a new GitHub issue in that format and creates it after approval |
 | [refine-issue](skills/refine-issue/SKILL.md) | Investigates an existing issue and rewrites it in that format after approval |
 | [create-pr](skills/create-pr/SKILL.md) | Writes and opens a PR the whole team can read: plain summary, how to verify, risk, technical details below |
+| [wordpress-changelog](skills/wordpress-changelog/SKILL.md) | Writes release entries for a WordPress changelog page in its paste-in text format, with a block template for new pages (start it yourself) |
 
 grilling, domain-modeling, grill-with-docs, to-spec and implement-spec are adapted from
 [mattpocock/skills](https://github.com/mattpocock/skills), MIT License,

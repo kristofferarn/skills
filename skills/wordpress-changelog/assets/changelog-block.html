@@ -1,0 +1,179 @@
+<div id="changelog-block">
+<!--
+  RELEASE CHANGELOG
+  Edit only the list between the script tags below. Newest release goes at the top.
+
+  ## 2.1.1 | 15 January 2027
+  New: What is new.
+  Improved: What got better.
+  Fixed: What was fixed.
+
+  - "## version | date" starts a release.
+  - Lines starting with a type word and a colon are entries, grouped in the order set in the script.
+  - Any other line becomes a short headline under the version.
+  - Lines starting with * become a small footnote.
+  - HTML starting on its own line with "<" runs until the next empty line and shows above the entries.
+    Ready-made card (class names matter; title is a div, not a heading):
+    <div class="ac-card">
+      <img src="https://..." alt="">
+      <div class="ac-title">Title</div>
+      <p>A sentence or two.</p>
+      <a class="ac-button" href="https://...">Read more</a>
+    </div>
+  - Never write an ampersand in any code here: WordPress rewrites it and breaks the script.
+  - Other language: change TYPES and EARLIER at the top of the script, e.g.
+    { Nyhet: 'new', Forbedret: 'improved', Rettet: 'fixed' } and 'Tidligere versjoner'.
+-->
+<script type="text/plain" class="ac-source">
+## 2.1.0 | 4 December 2026
+New: Export a report as PDF straight from the report page.
+Improved: Search is faster on large lists.
+Fixed: Saved filters no longer reset when you switch views.
+
+## 2.0.0 | 15 June 2026
+<div class="ac-card">
+  <div class="ac-title">Version 2 is here!</div>
+  <p>A complete rebuild that is faster and cleaner.</p>
+</div>
+
+New: A fresh design with dark mode.
+Improved: Settings are carried over from version 1.
+
+## 1.0 | 2 June 2025
+New: First release.
+</script>
+
+<style>
+/* Font, text color and base size come from the page. Only the type colors are fixed.
+   The accent uses the theme's primary color when the theme defines one. */
+#changelog-block { --ac-accent:var(--wp--preset--color--primary, #b5121b);
+  --ac-muted:color-mix(in srgb, currentColor 62%, transparent);
+  --ac-line:color-mix(in srgb, currentColor 14%, transparent); }
+#changelog-block .ac-release { padding:2.25em 0; border-top:1px solid var(--ac-line); scroll-margin-top:6rem; }
+#changelog-block .ac-release:first-child { border-top:0; padding-top:0; }
+#changelog-block .ac-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.25em .75em; margin:0 0 1.25em; }
+#changelog-block .ac-head > * { flex:0 0 auto; width:auto !important; margin:0 !important; }
+#changelog-block .ac-version { padding:0; font-size:1.5em; font-weight:700; line-height:1.2; }
+#changelog-block .ac-version::before, #changelog-block .ac-version::after { content:none !important; }
+#changelog-block .ac-version a { color:inherit; text-decoration:none; }
+#changelog-block .ac-version a:hover { text-decoration:underline; }
+#changelog-block .ac-date { color:var(--ac-muted); }
+#changelog-block .ac-headline { margin:0 0 1.25em; font-size:1.1em; font-weight:600; }
+#changelog-block .ac-group { margin:0 0 1.25em; }
+#changelog-block .ac-group:last-child { margin-bottom:0; }
+#changelog-block .ac-label { display:flex; align-items:center; gap:.5em; margin:0 0 .4em;
+  font-size:.75em; font-weight:700; text-transform:uppercase; letter-spacing:.07em; }
+#changelog-block .ac-label::before { content:""; width:.65em; height:.65em; border-radius:50%; background:currentColor; }
+#changelog-block .ac-new { color:#15803d; }
+#changelog-block .ac-improved { color:#1d4ed8; }
+#changelog-block .ac-fixed { color:#b45309; }
+#changelog-block .ac-group ul { margin:0; padding:0 0 0 1.25em; list-style:disc; }
+#changelog-block .ac-group li { margin:0 0 .35em; padding:0; }
+#changelog-block .ac-group li::marker { color:var(--ac-muted); }
+#changelog-block .ac-notes { margin:1em 0 0; font-size:.875em; color:var(--ac-muted); }
+#changelog-block .ac-card { display:flex; flex-direction:column; align-items:flex-start; gap:.4em; margin:0 0 1.5em; padding:1.5em 1.75em;
+  border-radius:14px; background:linear-gradient(135deg, color-mix(in srgb, var(--ac-accent) 10%, transparent), color-mix(in srgb, var(--ac-accent) 3%, transparent)); }
+#changelog-block .ac-card .ac-title { font-size:1.3em; font-weight:700; line-height:1.3; }
+#changelog-block .ac-card p { margin:0; }
+#changelog-block .ac-card img { width:100%; height:auto; margin:0 0 .75em; border-radius:10px; }
+#changelog-block .ac-button { margin-top:.6em; padding:.5em 1em; border-radius:6px; background:var(--ac-accent);
+  color:#fff; font-weight:600; text-decoration:none; }
+#changelog-block .ac-button:hover { color:#fff; filter:brightness(1.1); }
+#changelog-block details { border-top:1px solid var(--ac-line); padding-top:2.25em; }
+#changelog-block summary { display:inline-block; cursor:pointer; padding:.5em 1em; border:1px solid var(--ac-line); border-radius:6px; font-weight:600; }
+#changelog-block details[open] summary { margin-bottom:2.25em; }
+#changelog-block details .ac-release:first-of-type { border-top:0; padding-top:0; }
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById('changelog-block');
+  var source = root.querySelector('.ac-source');
+  // Language settings: the type words (in the order they are shown) with their color, and the toggle label.
+  var TYPES = { New: 'new', Improved: 'improved', Fixed: 'fixed' };
+  var EARLIER = 'Earlier versions';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  var releases = [], r = null, html = null;
+  // The site may turn some characters in the list into HTML codes. Turn them back.
+  var decoder = document.createElement('textarea');
+  decoder.innerHTML = source.textContent;
+  decoder.value.split('\n').forEach(function (raw) {
+    var line = raw.trim();
+    if (html !== null) {
+      if (line) { html.push(raw); return; }
+      r.html.push(html.join('\n'));
+      html = null;
+      return;
+    }
+    if (!line) return;
+    if (line.indexOf('##') === 0) {
+      var parts = line.slice(2).split('|');
+      r = { version: parts[0].trim(), date: (parts[1] || '').trim(), headline: [], html: [], groups: {}, notes: [] };
+      releases.push(r);
+      return;
+    }
+    if (!r) return;
+    var m = line.match(/^([^\s:]+):\s*(.*)$/);
+    if (line.charAt(0) === '<') html = [raw];
+    else if (m ? TYPES.hasOwnProperty(m[1]) : false) (r.groups[m[1]] = r.groups[m[1]] || []).push(m[2]);
+    else if (line.charAt(0) === '*') r.notes.push(line);
+    else r.headline.push(line);
+  });
+  if (html !== null) r.html.push(html.join('\n'));
+  if (!releases.length) return;
+
+  function render(r) {
+    var id = 'v' + r.version.replace(/\./g, '-');
+    var section = el('section', 'ac-release');
+    section.id = id;
+    var head = el('div', 'ac-head');
+    var heading = el('h2', 'ac-version');
+    var link = el('a', null, r.version);
+    link.href = '#' + id;
+    heading.appendChild(link);
+    head.appendChild(heading);
+    if (r.date) head.appendChild(el('span', 'ac-date', r.date));
+    section.appendChild(head);
+    if (r.headline.length) section.appendChild(el('p', 'ac-headline', r.headline.join(' ')));
+    r.html.forEach(function (h) {
+      var box = el('div');
+      box.innerHTML = h;
+      while (box.firstChild) section.appendChild(box.firstChild);
+    });
+    Object.keys(TYPES).forEach(function (type) {
+      if (!r.groups[type]) return;
+      var group = el('div', 'ac-group');
+      group.appendChild(el('div', 'ac-label ac-' + TYPES[type], type));
+      var ul = el('ul');
+      r.groups[type].forEach(function (text) { ul.appendChild(el('li', null, text)); });
+      group.appendChild(ul);
+      section.appendChild(group);
+    });
+    r.notes.forEach(function (n) { section.appendChild(el('p', 'ac-notes', n)); });
+    return section;
+  }
+
+  // The newest major version stays open; older ones go under "Earlier versions".
+  var latestMajor = releases[0].version.split('.')[0];
+  var list = el('div');
+  var earlier = el('details');
+  earlier.appendChild(el('summary', null, EARLIER));
+  releases.forEach(function (r) {
+    (r.version.split('.')[0] === latestMajor ? list : earlier).appendChild(render(r));
+  });
+  if (earlier.children.length > 1) list.appendChild(earlier);
+  source.replaceWith(list);
+
+  // Open "Earlier versions" when a link points to a release inside it.
+  var hit = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (hit ? earlier.contains(hit) : false) { earlier.open = true; hit.scrollIntoView(); }
+})();
+</script>
+</div>
